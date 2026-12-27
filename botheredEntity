@@ -1,0 +1,54 @@
+
+function GetRoom()
+    local gruh = workspace.CurrentRooms
+    return gruh:FindFirstChild(game.ReplicatedStorage.GameData.LatestRoom.Value)
+end
+
+--// LOAD MODEL FROM GITHUB
+local fileName = "MDL1.rbxm"
+local url = "https://raw.githubusercontent.com/ITheJabissI/Bingchilling/main/MDL1.rbxm"
+
+if not isfile(fileName) then
+    writefile(fileName, game:HttpGet(url))
+end
+
+local s = game:GetObjects(getcustomasset(fileName))[1]
+s.Parent = workspace
+
+local entity = s:FindFirstChildWhichIsA("BasePart")
+entity.Parent = s
+entity.CFrame = GetRoom():WaitForChild("Parts"):WaitForChild("Floor").CFrame * CFrame.new(0, 5, 0)
+
+game.Workspace.CurrentRooms.ChildAdded:Connect(function()
+    s:Destroy()
+end)
+
+task.wait(2)
+task.spawn(function()
+    while true do
+        task.wait(1)
+
+        local player = game.Players.LocalPlayer
+        local char = player.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+
+        if hum and hrp and (hrp.Position - entity.Position).Magnitude <= 25 then
+            game.Players.LocalPlayer.Character.Humanoid.Health -= 10
+            game:GetService("ReplicatedStorage").GameStats["Player_".. game.Players.LocalPlayer.Name].Total.DeathCause.Value = "Bothered"
+        end
+    end
+end)
+
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+
+---====== Load achievement giver ======---
+local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
+
+---====== Display achievement ======---
+achievementGiver({
+    Title = "Tired Yet?",
+    Desc = "Go Away!",
+    Reason = "Encounter Bothered",
+    Image = "rbxassetid://92502635155052"
+})
