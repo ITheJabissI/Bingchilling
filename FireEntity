@@ -39,7 +39,7 @@ local entity = Spawner:Create({
 		Delay = 1
 	},
 	Damage = {
-		Enabled = false,
+		Enabled = true,
 		Range = 40,
 		Amount = 125
 	},
