@@ -7,7 +7,7 @@ local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/Regul
 
 local entity = Spawner:Create({
 	Entity = {
-		Name = "Insecure",
+		Name = "Azure",
 		Asset = "https://github.com/ITheJabissI/Bingchilling/raw/main/InsecureMDL.rbxm",
 		HeightOffset = 0.15
 	},
@@ -52,8 +52,8 @@ local entity = Spawner:Create({
 	},
 	Death = {
 		Type = "Guiding", -- "Curious"
-		Hints = {"You died to Insecure.", "Just try and Hide, Okay?"},
-		Cause = ""
+		Hints = {"You died to Azure.", "Just try and Hide, Okay?"},
+		Cause = "Azure"
 	}
 })
 
@@ -72,7 +72,7 @@ TW:Play()
 local cue1 = Instance.new("Sound")
 	cue1.Parent = game.Workspace
 	cue1.Name = "Scream"
-	cue1.SoundId = "rbxassetid://9125474863"
+	cue1.SoundId = "rbxassetid://131024257748181"
 	cue1.Pitch = 0.45
 	local distort = Instance.new("DistortionSoundEffect")
 	distort.Parent = cue1
